@@ -1,0 +1,27 @@
+{
+  "application": "https://campus-supply-73701.surprisingpatio33.chatgpt.site",
+  "partner": "https://campus-supply-72930.surprisingpatio33.chatgpt.site",
+  "localProducts": [
+    {
+      "id": 1,
+      "name": "Digital Multimeter",
+      "description": "Compact meter for basic electrical measurements.",
+      "price": 49.9,
+      "quantity": 6
+    }
+  ],
+  "supplierResponse": {
+    "source": "Campus Stationery",
+    "available": true,
+    "products": [
+      {
+        "id": 1,
+        "name": "A5 Lab Notebook",
+        "description": "Ruled notebook for laboratory notes.",
+        "price": 12.5,
+        "quantity": 25
+      }
+    ],
+    "message": "Supplier catalogue is up to date."
+  }
+}
