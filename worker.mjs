@@ -17,7 +17,7 @@ function input(data) {
 async function external() {
   try {
     const response = await fetch(settings.partnerUrl + '/api/products', {
-      headers: { Accept: 'application/json', 'User-Agent': 'CampusSupply/1.0' }, redirect: 'error', signal: AbortSignal.timeout(2500),
+      headers: { Accept: 'application/json', 'User-Agent': 'CampusSupply/1.0' }, redirect: 'manual', signal: AbortSignal.timeout(2500),
     });
     if (!response.ok) throw Error('Supplier HTTP ' + response.status);
     let body = '', bytes = 0;
@@ -39,7 +39,7 @@ async function external() {
     return json({ source: settings.partnerName, available: true, products, message: 'Supplier catalogue is up to date.' });
   } catch (error) {
     console.warn('Supplier request failed:', error.message);
-    return json({ source: settings.partnerName, available: false, products: [], reason: /^Supplier HTTP /.test(error.message) ? error.message : (error.name === 'TimeoutError' ? 'Supplier timeout' : 'Invalid or unavailable supplier response: ' + error.message.slice(0, 100)), message: 'Supplier temporarily unavailable. Local products remain available.' });
+    return json({ source: settings.partnerName, available: false, products: [], message: 'Supplier temporarily unavailable. Local products remain available.' });
   }
 }
 
