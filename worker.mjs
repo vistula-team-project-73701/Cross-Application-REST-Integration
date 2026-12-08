@@ -22,7 +22,10 @@ async function external() {
     if (!response.ok) throw Error('Supplier HTTP ' + response.status);
     let body = '', bytes = 0;
     const decoder = new TextDecoder();
-    for await (const chunk of response.body) {
+    const reader = response.body.getReader();
+    while (true) {
+      const {done, value: chunk} = await reader.read();
+      if (done) break;
       bytes += chunk.length;
       if (bytes > 1048576) throw Error('Supplier response exceeded the size limit');
       body += decoder.decode(chunk, { stream: true });
@@ -36,7 +39,7 @@ async function external() {
     return json({ source: settings.partnerName, available: true, products, message: 'Supplier catalogue is up to date.' });
   } catch (error) {
     console.warn('Supplier request failed:', error.message);
-    return json({ source: settings.partnerName, available: false, products: [], message: 'Supplier temporarily unavailable. Local products remain available.' });
+    return json({ source: settings.partnerName, available: false, products: [], reason: /^Supplier HTTP /.test(error.message) ? error.message : (error.name === 'TimeoutError' ? 'Supplier timeout' : 'Invalid or unavailable supplier response: ' + error.message.slice(0, 100)), message: 'Supplier temporarily unavailable. Local products remain available.' });
   }
 }
 
